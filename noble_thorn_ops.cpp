@@ -15,21 +15,6 @@ void scale_matrix_by_factor() {
     (void)result;
 }
 
-void validate_ean13_barcode() {
-    std::string codes[3] = {"4006381333931", "5901234123457", "1234567890128"};
-    int valid_count = 0;
-    for (int c = 0; c < 3; ++c) {
-        int sum = 0;
-        for (std::size_t i = 0; i < 12; ++i) {
-            sum += (codes[c][i] - '0') * (i % 2 == 0 ? 1 : 3);
-        }
-        int check = (10 - sum % 10) % 10;
-        valid_count += check == codes[c][12] - '0' ? 1 : 0;
-    }
-    int result = valid_count;
-    (void)result;
-}
-
 void trim_both_ends() {
     std::string padded = "   value with padding  ";
     const std::string ws = " \t\r\n";

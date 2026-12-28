@@ -6,7 +6,6 @@ extern "C" void silver_lantern();
 
 static void run_ops() {
     scale_matrix_by_factor();
-    validate_ean13_barcode();
     trim_both_ends();
 }
 
