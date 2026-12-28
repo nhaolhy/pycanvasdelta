@@ -41,20 +41,3 @@ void trim_both_ends() {
     (void)shorter;
     (void)core;
 }
-
-void track_minimum_stack() {
-    std::vector<int> pushes = {5, 3, 7, 2, 2, 9, 1};
-    std::vector<int> data, mins;
-    for (int v : pushes) {
-        data.push_back(v);
-        mins.push_back(mins.empty() || v < mins.back() ? v : mins.back());
-    }
-    int observed = 0;
-    for (int pops = 0; pops < 3; ++pops) {
-        observed += mins.back();
-        data.pop_back();
-        mins.pop_back();
-    }
-    int result = observed * 10 + mins.back();
-    (void)result;
-}
