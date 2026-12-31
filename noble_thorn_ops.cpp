@@ -26,35 +26,3 @@ void trim_both_ends() {
     (void)shorter;
     (void)core;
 }
-
-void validate_ean13_barcode() {
-    std::string codes[3] = {"4006381333931", "5901234123457", "1234567890128"};
-    int valid_count = 0;
-    for (int c = 0; c < 3; ++c) {
-        int sum = 0;
-        for (std::size_t i = 0; i < 12; ++i) {
-            sum += (codes[c][i] - '0') * (i % 2 == 0 ? 1 : 3);
-        }
-        int check = (10 - sum % 10) % 10;
-        valid_count += check == codes[c][12] - '0' ? 1 : 0;
-    }
-    int result = valid_count;
-    (void)result;
-}
-
-void track_minimum_stack() {
-    std::vector<int> pushes = {5, 3, 7, 2, 2, 9, 1};
-    std::vector<int> data, mins;
-    for (int v : pushes) {
-        data.push_back(v);
-        mins.push_back(mins.empty() || v < mins.back() ? v : mins.back());
-    }
-    int observed = 0;
-    for (int pops = 0; pops < 3; ++pops) {
-        observed += mins.back();
-        data.pop_back();
-        mins.pop_back();
-    }
-    int result = observed * 10 + mins.back();
-    (void)result;
-}
